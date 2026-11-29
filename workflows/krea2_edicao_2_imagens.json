@@ -1,8 +1,8 @@
 {
  "id": "krea2-identity-edit-unified",
  "revision": 0,
- "last_node_id": 111,
- "last_link_id": 29,
+ "last_node_id": 114,
+ "last_link_id": 32,
  "nodes": [
   {
    "id": 29,
@@ -992,7 +992,7 @@
    "flags": {},
    "order": 3,
    "mode": 4,
-   "title": "LoRA DA SUA MODELO (ative: Ctrl+B)",
+   "title": "LORA 1 - SUA MODELO (ative: Ctrl+B)",
    "inputs": [
     {
      "name": "model",
@@ -1033,12 +1033,135 @@
    "flags": {},
    "order": 4,
    "mode": 4,
-   "title": "LORA EXTRA (opcional, ative: Ctrl+B)",
+   "title": "LORA 2 - Verite_realism (ative: Ctrl+B)",
    "inputs": [
     {
      "name": "model",
      "type": "MODEL",
      "link": 28
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      30
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "Verite_realism.safetensors",
+    0.6
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 112,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    60,
+    820
+   ],
+   "size": [
+    480,
+    110
+   ],
+   "flags": {},
+   "order": 112,
+   "mode": 4,
+   "title": "LORA 3 - realism_engine (ative: Ctrl+B)",
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 30
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      31
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "realism_engine_krea2_v3.1.safetensors",
+    0.5
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 113,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    60,
+    950
+   ],
+   "size": [
+    480,
+    110
+   ],
+   "flags": {},
+   "order": 113,
+   "mode": 4,
+   "title": "LORA 4 - snofs (ative: Ctrl+B)",
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 31
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      32
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "snofs_krea_v1_4.safetensors",
+    0.5
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 114,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    60,
+    1080
+   ],
+   "size": [
+    480,
+    110
+   ],
+   "flags": {},
+   "order": 114,
+   "mode": 4,
+   "title": "LORA 5 - disney3d (ative: Ctrl+B)",
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 32
     }
    ],
    "outputs": [
@@ -1054,7 +1177,7 @@
     "Node name for S&R": "LoraLoaderModelOnly"
    },
    "widgets_values": [
-    "Verite_realism.safetensors",
+    "disney3d_v1_000002250.safetensors",
     0.6
    ],
    "color": "#223",
@@ -1288,9 +1411,33 @@
   ],
   [
    29,
-   111,
+   114,
    0,
    79,
+   0,
+   "MODEL"
+  ],
+  [
+   30,
+   111,
+   0,
+   112,
+   0,
+   "MODEL"
+  ],
+  [
+   31,
+   112,
+   0,
+   113,
+   0,
+   "MODEL"
+  ],
+  [
+   32,
+   113,
+   0,
+   114,
    0,
    "MODEL"
   ]
@@ -1303,7 +1450,7 @@
     40,
     -240,
     540,
-    1060
+    1500
    ],
    "color": "#3f789e",
    "flags": {}

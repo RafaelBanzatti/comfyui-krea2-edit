@@ -35,6 +35,8 @@ dl "$EDIT/krea2_identity_edit_v2.safetensors" $M/loras
 MY=https://huggingface.co/rbanzatti/loras-krea2/resolve/main
 dl "$MY/Verite_realism.safetensors"            $M/loras
 dl "$MY/disney3d_v1_000002250.safetensors"     $M/loras
+dl "$MY/snofs_krea_v1_4.safetensors"            $M/loras
+dl "$MY/realism_engine_krea2_v3.1.safetensors"  $M/loras
 
 # --- Opcional: General Edit V2 (DOWNLOAD_GENERAL_EDIT=1) ---
 if [ "${DOWNLOAD_GENERAL_EDIT:-0}" = "1" ]; then

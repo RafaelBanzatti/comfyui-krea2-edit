@@ -1,6 +1,6 @@
 {
- "last_node_id": 13,
- "last_link_id": 13,
+ "last_node_id": 16,
+ "last_link_id": 16,
  "nodes": [
   {
    "id": 1,
@@ -143,7 +143,7 @@
     "minha_modelo.safetensors",
     0.9
    ],
-   "title": "LoRA DA SUA MODELO (ative: Ctrl+B)",
+   "title": "LORA 1 - SUA MODELO (ative: Ctrl+B)",
    "color": "#232",
    "bgcolor": "#353"
   },
@@ -173,7 +173,7 @@
      "name": "MODEL",
      "type": "MODEL",
      "links": [
-      3
+      14
      ],
      "slot_index": 0
     }
@@ -183,9 +183,9 @@
    },
    "widgets_values": [
     "Verite_realism.safetensors",
-    0.8
+    0.7
    ],
-   "title": "LoRA EXTRA (opcional, ative: Ctrl+B)",
+   "title": "LORA 2 - Verite_realism (ative: Ctrl+B)",
    "color": "#223",
    "bgcolor": "#335"
   },
@@ -304,8 +304,8 @@
     "Node name for S&R": "ResolutionSelector"
    },
    "widgets_values": [
-    "3:4 (Portrait Standard)",
-    1.5,
+    "2:3 (Portrait Photo)",
+    1.57,
     16
    ],
    "title": "Proporção e tamanho"
@@ -416,11 +416,11 @@
     "randomize",
     8,
     1,
-    "euler",
-    "simple",
+    "euler_ancestral",
+    "bong_tangent",
     1
    ],
-   "title": "Gerar (Turbo: 8 passos, CFG 1)"
+   "title": "Gerar (8 passos, CFG 1, euler_ancestral + bong_tangent)"
   },
   {
    "id": 11,
@@ -512,9 +512,132 @@
     "Node name for S&R": "Note"
    },
    "widgets_values": [
-    "KREA 2 - TEXTO PARA IMAGEM\n\n1) Escreva o prompt (em inglês).\n2) LoRA da sua modelo: clique no nó roxo, Ctrl+B para ativar,\n   escolha o arquivo, força 0.8-1.0 e use a palavra-gatilho no prompt.\n3) LoRA extra: mesma coisa, para estilo/detalhe.\n4) Run. Saída em /workspace/output/krea2/\n\nTurbo: 8 passos, CFG 1. Até ~2MP.\nLoRAs de personagem: treine no Krea 2 RAW e use aqui no Turbo.\nLoRAs suas: /workspace/models/loras (Jupyter) e aperte R."
+    "KREA 2 - TEXTO PARA IMAGEM\n\n1) Escreva o prompt (em inglês).\n2) LoRA da sua modelo: clique no nó roxo, Ctrl+B para ativar,\n   escolha o arquivo, força 0.8-1.0 e use a palavra-gatilho no prompt.\n3) LoRAs 2 a 5 (Verite, realism_engine, snofs, disney3d): mesma coisa.\n4) Run. Saída em /workspace/output/krea2/\n\nTurbo: 8 passos, CFG 1, sampler euler_ancestral + scheduler bong_tangent, 1024x1536 (2:3). Até ~2MP.\nSe o bong_tangent não aparecer, use 'simple'.\nEmpilhando várias LoRAs, use força 0.4-0.7 em cada.\nLoRAs de personagem: treine no Krea 2 RAW e use aqui no Turbo.\nLoRAs suas: /workspace/models/loras (Jupyter) e aperte R."
    ],
    "title": "LEIA-ME"
+  },
+  {
+   "id": 14,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    420,
+    -660
+   ],
+   "size": [
+    480,
+    110
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 4,
+   "title": "LORA 3 - realism_engine (ative: Ctrl+B)",
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "realism_engine_krea2_v3.1.safetensors",
+    0.7
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 15,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    420,
+    -530
+   ],
+   "size": [
+    480,
+    110
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 4,
+   "title": "LORA 4 - snofs (ative: Ctrl+B)",
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "snofs_krea_v1_4.safetensors",
+    0.7
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 16,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    420,
+    -400
+   ],
+   "size": [
+    480,
+    110
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 4,
+   "title": "LORA 5 - disney3d (ative: Ctrl+B)",
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "disney3d_v1_000002250.safetensors",
+    0.8
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
   }
  ],
  "links": [
@@ -536,7 +659,7 @@
   ],
   [
    3,
-   5,
+   16,
    0,
    10,
    0,
@@ -621,6 +744,30 @@
    12,
    0,
    "IMAGE"
+  ],
+  [
+   14,
+   5,
+   0,
+   14,
+   0,
+   "MODEL"
+  ],
+  [
+   15,
+   14,
+   0,
+   15,
+   0,
+   "MODEL"
+  ],
+  [
+   16,
+   15,
+   0,
+   16,
+   0,
+   "MODEL"
   ]
  ],
  "groups": [],

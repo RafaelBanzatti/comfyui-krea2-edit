@@ -3,12 +3,12 @@
 Ao ligar o pod, você já tem:
 - ComfyUI (porta **8188**) com o Manager e os nós **comfyui-krea2edit**
 - JupyterLab (porta **8888**) pra subir imagens/LoRAs e baixar resultados
-- Download automático: **Krea 2 Turbo (FP8)**, text encoder **Qwen3-VL 4B**, **VAE**, LoRA **Identity Edit V2** e suas LoRAs do repositório `rbanzatti/loras-krea2` (**Verite_realism** e **disney3d**)
+- Download automático: **Krea 2 Turbo (FP8)**, text encoder **Qwen3-VL 4B**, **VAE**, LoRA **Identity Edit V2** e suas LoRAs do repositório `rbanzatti/loras-krea2` (**Verite_realism**, **realism_engine**, **snofs** e **disney3d**)
 - Pra adicionar mais LoRAs suas: suba no `rbanzatti/loras-krea2` (Hugging Face) e acrescente uma linha `dl "$MY/arquivo.safetensors" $M/loras` no `scripts/download_models.sh`
 
 ## Workflows (menu *Workflows* do ComfyUI)
-1. **krea2_texto_para_imagem**: prompt + **LoRA da sua modelo** + **LoRA extra** (as duas vêm desativadas/roxas; clique e aperte **Ctrl+B** pra ativar).
-2. **krea2_edicao_2_imagens**: **Imagem 1 = referência** (pose, roupa, ângulo, cenário), **Imagem 2 = sua modelo**, com Identity Edit V2. Tem também o slot opcional da **LoRA da sua modelo** pra reforçar os traços.
+1. **krea2_texto_para_imagem**: prompt + **5 LoRAs** (sua modelo, Verite, realism_engine, snofs, disney3d), todas desativadas/roxas; clique e aperte **Ctrl+B** pra ativar. Padrão: 8 passos, CFG 1, euler_ancestral + bong_tangent (nó RES4LYF), 1024x1536.
+2. **krea2_edicao_2_imagens**: **Imagem 1 = referência** (pose, roupa, ângulo, cenário), **Imagem 2 = sua modelo**, com Identity Edit V2. Tem também **5 slots de LoRA** (sua modelo + as 4 do seu Hugging Face), desativados; na edição, use força baixa (0.4-0.6).
 
 Saídas: `/workspace/output/krea2/`
 

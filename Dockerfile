@@ -27,6 +27,7 @@ RUN git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git /opt/Comfy
     && git clone --depth 1 https://github.com/Comfy-Org/ComfyUI-Manager.git \
     && git clone --depth 1 https://github.com/lbouaraba/comfyui-krea2edit.git \
     && git clone --depth 1 https://github.com/kijai/ComfyUI-KJNodes.git \
+    && git clone --depth 1 https://github.com/ClownsharkBatwing/RES4LYF.git \
     && for d in */; do [ -f "$d/requirements.txt" ] && pip install -r "$d/requirements.txt" || true; done
 
 # JupyterLab (gerenciar arquivos, subir LoRAs e imagens pelo navegador)
